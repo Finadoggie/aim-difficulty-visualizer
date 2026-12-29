@@ -1,0 +1,23 @@
+html, body {
+    margin: 0;
+    padding: 0;
+}
+
+canvas {
+    width: 512px;
+    height: 384px;
+    /*max-width: 60vw;
+    max-height: 60vh;*/
+    object-fit: contain;
+    border: 4px double black;
+}
+
+#app {
+    margin: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
