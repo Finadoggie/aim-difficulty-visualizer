@@ -12,11 +12,11 @@ export class Aim2020Step extends BasicRenderStep {
 
   public Compute(jumpDistance: twgl.FramebufferInfo, angle: twgl.FramebufferInfo, deltaTime: number, prevJumpDistance: number, prevDeltaTime: number): twgl.FramebufferInfo {
     let uniforms = {
-      u_jumpdistance: jumpDistance.attachments[0],
-      u_angle: angle.attachments[0],
-      deltatime: deltaTime,
-      previous_jumpdistance: prevJumpDistance,
-      previous_deltatime: prevDeltaTime,
+      uCurrJumpDistance: jumpDistance.attachments[0],
+      uCurrAngle: angle.attachments[0],
+      uCurrDeltaTime: deltaTime,
+      uPrevJumpDistance: prevJumpDistance,
+      uPrevDeltaTime: prevDeltaTime,
     };
 
     return this._compute(uniforms);

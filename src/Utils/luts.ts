@@ -1311,15 +1311,15 @@ const RAINBOW_HC = new Uint8Array([
 ])
 
 export function CreateLUTs(gl: WebGL2RenderingContext): WebGLTexture[] {
-  const lut_textures = twgl.createTextures(gl, {
+  const LUTtextures = twgl.createTextures(gl, {
     ironbow: { src: IRONBOW, mag: gl.LINEAR, min: gl.LINEAR, height: 1, format: gl.RGBA },
     rainbow: { src: RAINBOW, mag: gl.LINEAR, min: gl.LINEAR, height: 1, format: gl.RGBA },
-    rainbow_hc: { src: RAINBOW_HC, mag: gl.LINEAR, min: gl.LINEAR, height: 1, format: gl.RGBA },
+    rainbowHC: { src: RAINBOW_HC, mag: gl.LINEAR, min: gl.LINEAR, height: 1, format: gl.RGBA },
   });
 
   return [
-    lut_textures.ironbow,
-    lut_textures.rainbow,
-    lut_textures.rainbow_hc
+    LUTtextures.ironbow,
+    LUTtextures.rainbow,
+    LUTtextures.rainbowHC
   ];
 }

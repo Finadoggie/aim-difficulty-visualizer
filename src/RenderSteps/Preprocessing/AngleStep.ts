@@ -13,8 +13,8 @@ export class AngleStep extends BasicRenderStep {
 
   public Compute(last0: HitCircle, last1: HitCircle): twgl.FramebufferInfo {
     let uniforms = {
-      last0_pos: last0.GetPosition(),
-      last1_pos: last1.GetPosition(),
+      uLast0Pos: last0.GetPosition(),
+      uLast1Pos: last1.GetPosition(),
     };
 
     return this._compute(uniforms);

@@ -11,7 +11,6 @@ import { MinMaxStep } from './RenderSteps/Final/MinMaxStep.ts';
 import { ColorStep } from './RenderSteps/Final/ColorStep.ts';
 
 import { HitCircle } from './Utils/HitCircle.ts';
-import { GetMousePos } from './Utils/mouse.ts';
 import { CreateLUTs } from './Utils/luts.ts';
 
 const width: number = 512;
@@ -41,13 +40,13 @@ const convertToRG32FStep = new ConvertToRG32FStep(gl, unitQuadBufferInfo);
 const minMaxStep = new MinMaxStep(gl, unitQuadBufferInfo, width, height);
 const colorStep = new ColorStep(gl, unitQuadBufferInfo);
 
-const luts = CreateLUTs(gl);
-let current_lut_index = 0;
-let current_lut = luts[0];
+const LUTs = CreateLUTs(gl);
+let currentLUTindex = 0;
+let currentLUT = LUTs[0];
 canvas.addEventListener('click', () => {
-  current_lut_index++;
-  current_lut_index %= luts.length;
-  current_lut = luts[current_lut_index];
+  currentLUTindex++;
+  currentLUTindex %= LUTs.length;
+  currentLUT = LUTs[currentLUTindex];
 })
 
 const DELTATIME = 150;
@@ -76,7 +75,7 @@ const distance = (v1, v2) => {
 function renderValueFB(value: twgl.FramebufferInfo): void {
   const rg32f = convertToRG32FStep.Compute(value);
   const minMax = minMaxStep.Compute(rg32f);
-  colorStep.Compute(value, current_lut, minMax);
+  colorStep.Compute(value, currentLUT, minMax);
 
   // debug
   twgl.bindFramebufferInfo(gl, minMax);
@@ -94,16 +93,16 @@ function render() {
   const last1 = hitcircles[hitcircles.length - 2];
 
   // Preprocessing: get the dho properties that are used in evals
-  const jumpDist = jumpDistanceStep.Compute(last0, CIRCLE_SIZE);
-  const angle = angleStep.Compute(last0, last1);
+  const currJumpDistance = jumpDistanceStep.Compute(last0, CIRCLE_SIZE);
+  const currAngle = angleStep.Compute(last0, last1);
 
-  const prevJumpDist = distance(last0.GetPosition(), last1.GetPosition());
+  const prevJumpDistance = distance(last0.GetPosition(), last1.GetPosition());
 
   // Actual difficulty calculations
-  const value = aim2020Step.Compute(jumpDist, angle, DELTATIME, prevJumpDist, DELTATIME)
+  const difficulty = aim2020Step.Compute(currJumpDistance, currAngle, DELTATIME, prevJumpDistance, DELTATIME)
 
   // Postprocessing: convert the final value framebuffer into something that can be displayed
-  renderValueFB(value);
+  renderValueFB(difficulty);
 
   requestAnimationFrame(render);
 }

@@ -35,7 +35,7 @@ export class ConvertToRG32FStep extends RenderStep {
 
   public Compute(inputFB: twgl.FramebufferInfo): twgl.FramebufferInfo {
     var uniforms = {
-      u_texture: inputFB.attachments[0],
+      uTexture: inputFB.attachments[0],
     };
 
     this.gl.useProgram(this.programInfo.program);

@@ -14,11 +14,11 @@ export class ColorStep extends RenderStep {
     this.programInfo = twgl.createProgramInfo(this.gl, [vs, colorfs]);
   }
 
-  public Compute(texture: twgl.FramebufferInfo, lut: WebGLTexture, minmax: twgl.FramebufferInfo) {
+  public Compute(texture: twgl.FramebufferInfo, lut: WebGLTexture, minMax: twgl.FramebufferInfo) {
     const uniforms = {
-      u_texture: texture.attachments[0],
-      u_lut: lut,
-      u_minmax: minmax.attachments[0],
+      uTexture: texture.attachments[0],
+      uLUT: lut,
+      uMinMax: minMax.attachments[0],
     };
 
     this.gl.useProgram(this.programInfo.program);

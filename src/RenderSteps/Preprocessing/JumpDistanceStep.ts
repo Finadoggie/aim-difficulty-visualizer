@@ -13,7 +13,7 @@ export class JumpDistanceStep extends BasicRenderStep {
 
   public Compute(last0: HitCircle, cs: number): twgl.FramebufferInfo {
     let uniforms = {
-      uLastPos: last0.GetPosition(),
+      uLast0Pos: last0.GetPosition(),
       uCircleSize: cs,
     };
 
