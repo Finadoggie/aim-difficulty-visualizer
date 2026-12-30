@@ -1,5 +1,8 @@
 // Stole from https://github.com/MickTheMechanic/FLIR-style-thermal-color-palettes/blob/main/README.md
-export const IRONBOW_LUT = new Uint8Array([
+
+import * as twgl from 'twgl.js';
+
+const IRONBOW = new Uint8Array([
   0, 0, 10, 255,
   0, 0, 20, 255,
   0, 0, 30, 255,
@@ -435,7 +438,7 @@ export const IRONBOW_LUT = new Uint8Array([
   255, 255, 246, 255
 ]);
 
-export const RAINBOW_LUT = new Uint8Array([
+const RAINBOW = new Uint8Array([
   0, 0, 255, 255,
   0, 2, 255, 255,
   0, 5, 255, 255,
@@ -871,7 +874,7 @@ export const RAINBOW_LUT = new Uint8Array([
   255, 0, 237, 255
 ]);
 
-export const RAINBOW_HC_LUT = new Uint8Array([
+const RAINBOW_HC = new Uint8Array([
   0, 0, 150, 255,
   49, 2, 150, 255,
   49, 4, 150, 255,
@@ -1306,3 +1309,17 @@ export const RAINBOW_HC_LUT = new Uint8Array([
   255, 246, 216, 255,
   255, 248, 218, 255
 ])
+
+export function CreateLUTs(gl: WebGL2RenderingContext): WebGLTexture[] {
+  const lut_textures = twgl.createTextures(gl, {
+    ironbow: { src: IRONBOW, mag: gl.LINEAR, min: gl.LINEAR, height: 1, format: gl.RGBA },
+    rainbow: { src: RAINBOW, mag: gl.LINEAR, min: gl.LINEAR, height: 1, format: gl.RGBA },
+    rainbow_hc: { src: RAINBOW_HC, mag: gl.LINEAR, min: gl.LINEAR, height: 1, format: gl.RGBA },
+  });
+
+  return [
+    lut_textures.ironbow,
+    lut_textures.rainbow,
+    lut_textures.rainbow_hc
+  ];
+}
