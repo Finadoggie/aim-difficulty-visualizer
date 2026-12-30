@@ -1,9 +1,9 @@
 import * as twgl from 'twgl.js';
 
-import vs from '../Shaders/default.vert?raw';
-import convertfs from '../Shaders/r32f_to_rg32f.frag?raw';
+import vs from '../../Shaders/default.vert?raw';
+import convertfs from '../../Shaders/Final/r32f_to_rg32f.frag?raw';
 
-import { RenderStep } from './RenderStep';
+import { RenderStep } from '../RenderStep';
 
 export class ConvertToRG32FStep extends RenderStep {
   private fbi: twgl.FramebufferInfo;

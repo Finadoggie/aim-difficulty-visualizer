@@ -1,9 +1,9 @@
 import * as twgl from 'twgl.js';
 
-import vs from '../Shaders/default.vert?raw';
-import downsample_minmaxfs from '../Shaders/downsample_minmax.frag?raw';
+import vs from '../../Shaders/default.vert?raw';
+import downsample_minmaxfs from '../../Shaders/Final/downsample_minmax.frag?raw';
 
-import { RenderStep } from './RenderStep';
+import { RenderStep } from '../RenderStep';
 
 export class MinMaxStep extends RenderStep {
   private framebuffers: twgl.FramebufferInfo[];

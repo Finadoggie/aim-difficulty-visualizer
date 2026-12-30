@@ -1,9 +1,9 @@
 import * as twgl from 'twgl.js';
 
-import vs from '../Shaders/default.vert?raw';
-import colorfs from '../Shaders/color.frag?raw';
+import vs from '../../Shaders/default.vert?raw';
+import colorfs from '../../Shaders/Final/color.frag?raw';
 
-import { RenderStep } from './RenderStep';
+import { RenderStep } from '../RenderStep';
 
 export class ColorStep extends RenderStep {
   constructor(gl: WebGL2RenderingContext, bufferInfo: twgl.BufferInfo) {
